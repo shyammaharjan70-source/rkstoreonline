@@ -108,6 +108,7 @@ input,textarea,select,button{min-width:0;max-width:100%}
 .store-logo-item svg{display:block;width:clamp(36px,10vw,54px);height:clamp(36px,10vw,54px);max-width:100%}
 .store-logo-item small{display:block;font-size:clamp(9px,2.7vw,12px);font-weight:800;line-height:1.25;overflow-wrap:anywhere}
 .store-logos .diaper-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;min-height:0;height:100%;padding:8px 4px;gap:5px;border:1px solid #f08bc4;border-radius:12px;background:linear-gradient(145deg,#fff 0%,#ffe3f2 100%);color:#d90078;font-weight:900;box-shadow:0 3px 9px #bd267b16;cursor:pointer}
+.store-logos .diaper-launch svg{display:block;width:clamp(34px,9vw,48px);height:clamp(34px,9vw,48px);filter:drop-shadow(0 2px 2px #13775a22)}
 .store-logos .diaper-launch span{font-size:clamp(10px,3vw,13px);line-height:1.2;text-align:center;overflow-wrap:anywhere;color:#d90078}
 .store-logos .diaper-launch:focus-visible{outline:3px solid #123b91;outline-offset:3px}
 @media(max-width:360px){.store-logos{gap:4px;padding:8px 4px}.store-logo-item small{font-size:9px}}
@@ -162,7 +163,7 @@ input,textarea,select,button{min-width:0;max-width:100%}
     <svg viewBox="0 0 64 64" role="img" aria-label="Delicious MoMo Jamal logo"><path d="M8 37c2 12 11 19 24 19s22-7 24-19H8Z" fill="#f7d8e7" stroke="#a83b68" stroke-width="3"/><path d="M14 35c2-11 10-20 18-20s16 9 18 20c-6 5-12 7-18 7s-12-2-18-7Z" fill="#fff0cf" stroke="#b8793b" stroke-width="3"/><path d="M21 29l5-5 4 5 4-5 4 5 5-5" fill="none" stroke="#b8793b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 47h16" stroke="#a83b68" stroke-width="2.5" stroke-linecap="round"/></svg>
     <small>Delicious MoMo Jamal</small>
   </div>
-  <button type="button" id="diaper-launch" class="diaper-launch store-select-diapers" aria-controls="diaper-selection" aria-expanded="false" aria-label="Open Select Diapers"><span>Select Diapers</span></button>
+  <button type="button" id="diaper-launch" class="diaper-launch store-select-diapers" aria-controls="diaper-selection" aria-expanded="false" aria-label="Open Select Diapers"><svg viewBox="0 0 64 64" role="img" aria-label="Diaper logo"><path d="M9 15c7-5 15-7 23-7s16 2 23 7l-5 29c-1 7-7 12-14 12h-8c-7 0-13-5-14-12L9 15Z" fill="#fff" stroke="#13775a" stroke-width="3" stroke-linejoin="round"/><path d="M10 19c7 5 14 7 22 7s15-2 22-7" fill="none" stroke="#79b99b" stroke-width="4" stroke-linecap="round"/><path d="M18 39c4 4 8 6 14 6s10-2 14-6" fill="none" stroke="#13775a" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="33" r="2" fill="#13775a"/><circle cx="40" cy="33" r="2" fill="#13775a"/></svg><span>Select Diapers</span></button>
 </div>
 <div id="notice" class="notice hidden"></div><div id="gps-off-modal" role="dialog" aria-modal="true" aria-labelledby="gps-off-title"><div class="gps-dialog"><div class="gps-symbol">📍</div><h3 id="gps-off-title">My Current Location</h3><p id="gps-off-text">Tap OK to detect your current location and fill your delivery address automatically.</p><button type="button" id="gps-popup-ok" onclick="gpsPopupOk()">OK</button></div></div>
 <section id="store">
