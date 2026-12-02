@@ -153,12 +153,12 @@ input,textarea,select,button{min-width:0;max-width:100%}
 .store-logo-item small{display:block;font-size:clamp(9px,2.7vw,12px);font-weight:800;line-height:1.25;overflow-wrap:anywhere}
 @media(max-width:360px){.store-logos{gap:4px;padding:8px 4px}.store-logo-item small{font-size:9px}}
 </style>
-</head><body><main class="app">
+<style>.ghee-launch{border:0;background:#fff8dc;cursor:pointer;font:inherit;color:#805000;border-radius:14px;padding:10px 6px}.ghee-launch:focus-visible{outline:3px solid #8b5b13;outline-offset:2px}.ghee-photo-wrap{display:flex;justify-content:center;align-items:center;min-height:155px;background:#fff8dc;border-radius:12px;margin-bottom:8px;overflow:hidden}.ghee-product-photo{display:block;width:100%;height:155px;object-fit:contain}.ghee-product h3{text-align:center;color:#805000;font-size:18px}.ghee-product .price{color:#805000}.ghee-product .add{background:#fff0b7;color:#805000;border:1px solid #d7a22c}</style></head><body><main class="app">
 <header class="hero store-banner"><div class="banner-kicker">YOUR BABY’S COMFORT COMES FIRST</div><div class="banner-name-box">RK Online Store</div><div class="banner-tagline">Gentle care • Everyday comfort • Happy baby</div><div class="banner-benefits"><span>🛡️ Trusted Quality</span><span>🚚 Fast Delivery</span><span>📍 Kathmandu, Nepal</span><span>👶 Happy Baby</span></div></header><section id="storeAdvertBanner" class="store-advert-banner card" aria-label="Advertisement banner"><img id="storeAdvertImage" alt="Store advertisement" hidden><div id="storeAdvertPlaceholder" class="store-advert-placeholder"><strong>♡ Advertisement Banner ♡</strong><span>Advertisement image will appear here after upload from Admin → Banner Edit.</span></div></section><div class="store-logos" aria-label="Store logos">
-  <div class="store-logo-item">
+  <button type="button" class="store-logo-item ghee-launch" id="ghee-launch" aria-label="घ्यू छान्नुहोस्">
     <svg viewBox="0 0 64 64" role="img" aria-label="घ्यूँको बट्टा logo"><path d="M18 10h28l4 7v37H14V17l4-7Z" fill="#f5c542" stroke="#8b5b13" stroke-width="3" stroke-linejoin="round"/><path d="M18 10h28v8H18z" fill="#fff1a8" stroke="#8b5b13" stroke-width="2"/><path d="M14 26h36v18H14z" fill="#fff8dc" stroke="#8b5b13" stroke-width="2"/><path d="M22 32h20M22 38h20" stroke="#b7791f" stroke-width="2.5" stroke-linecap="round"/><path d="M25 5h14v5H25z" fill="#d99b23" stroke="#8b5b13" stroke-width="2"/></svg>
-    <small>घ्यूँको बट्टा</small>
-  </div>
+    <small>घ्यू</small>
+  </button>
   <div class="store-logo-item">
     <svg viewBox="0 0 64 64" role="img" aria-label="Delicious MoMo Jamal logo"><path d="M8 37c2 12 11 19 24 19s22-7 24-19H8Z" fill="#f7d8e7" stroke="#a83b68" stroke-width="3"/><path d="M14 35c2-11 10-20 18-20s16 9 18 20c-6 5-12 7-18 7s-12-2-18-7Z" fill="#fff0cf" stroke="#b8793b" stroke-width="3"/><path d="M21 29l5-5 4 5 4-5 4 5 5-5" fill="none" stroke="#b8793b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 47h16" stroke="#a83b68" stroke-width="2.5" stroke-linecap="round"/></svg>
     <small>Delicious MoMo Jamal</small>
@@ -171,7 +171,7 @@ input,textarea,select,button{min-width:0;max-width:100%}
 <section class="card" id="delivery-address-card"><h2>🏠 Delivery Address</h2><p class="sub">Your delivery address will be filled automatically when GPS location permission is allowed. You can edit it if needed.</p><label>Delivery Address *<textarea id="address" form="orderform" required placeholder="Enter your complete delivery address"></textarea></label></section>
 <section class="card hidden" id="diaper-selection"><h2>Select Diapers</h2><p class="sub">Choose a brand and size.</p><div id="brands" class="brands"></div>
 <div id="products" class="products" aria-live="polite"></div></section>
-<section class="card"><h2>🛒 Your Order</h2><div id="cart"></div><div class="row"><b>Total Amount</b><b id="total">Rs. 0</b></div></section>
+<section class="card"><h2>🛒 Your Order</h2><div id="cart"></div><div class="row" id="delivery-row" hidden><b>Delivery Charge (500 gm Ghee)</b><b id="delivery-total">Rs. 150</b></div><div class="row"><b>Total Amount</b><b id="total">Rs. 0</b></div></section>
 <form id="orderform" class="card"><h2>👤 Customer Details</h2><label>Full Name *<input id="name" required placeholder="Enter your full name"></label><label>Email Address (optional)<input id="email" type="email" placeholder="you@example.com"></label><label>Mobile Number *<input id="phone" required type="tel" placeholder="Enter your mobile number"></label><button class="submit" id="send">SUBMIT ORDER ✓</button><p class="hint">Email is optional. Customer login is not required.</p></form>
 </section>
 <section id="admin" class="card hidden"></section>
@@ -181,9 +181,11 @@ input,textarea,select,button{min-width:0;max-width:100%}
 <script type="module">import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://jjdvftbkkxfhsacdiguy.supabase.co','sb_publishable__0fZU8c-KjjHK1ZIFgk03A_GYqP50ie');
 window.openStoreAdmin=()=>{history.pushState({},'','#admin');showAdmin();window.scrollTo({top:0,behavior:'smooth'})};
-const $=id=>document.getElementById(id), brands=['MumBuds','Aiwibi','Cocoon Buds','Huggies','Pampers'];
+const $=id=>document.getElementById(id), brands=['MumBuds','Aiwibi','Cocoon Buds','Huggies','Pampers','घ्यू'];
 const diaperLaunch=$('diaper-launch'),diaperSelection=$('diaper-selection');
 diaperLaunch?.addEventListener('click',()=>{diaperSelection?.classList.remove('hidden');diaperLaunch.setAttribute('aria-expanded','true');diaperSelection?.scrollIntoView({behavior:'smooth',block:'start'});});
+const gheeLaunch=$('ghee-launch');
+gheeLaunch?.addEventListener('click',()=>{brand='घ्यू';diaperSelection?.classList.remove('hidden');diaperLaunch?.setAttribute('aria-expanded','true');render();diaperSelection?.scrollIntoView({behavior:'smooth',block:'start'});});
 
 let products=[],brand='MumBuds',cart=new Map(),gps=null,session=null,orders=[],tab='orders',busy=false;
 const money=n=>'Rs. '+Number(n||0).toLocaleString('en-IN');
@@ -211,7 +213,9 @@ function renderProducts(){
  const sizeBrandPhotos={'MumBuds':brandPhotoUrl('MumBuds','https://dmmcy0pwk6bqi.cloudfront.net/c38e37c890c9253b7fade1681114c87d97d8944f'),'Aiwibi':brandPhotoUrl('Aiwibi','https://dmmcy0pwk6bqi.cloudfront.net/91d07facc3a03166e10f149aced1266ad97ef225'),'Cocoon Buds':brandPhotoUrl('Cocoon Buds','https://dmmcy0pwk6bqi.cloudfront.net/c2968de9b0306760a654d412664a8c716fcafd9c')};
  if(sizeBrandPhotos[brand]){if(brand==='MumBuds'){content+='<div class="brand-size-logo mumbuds-size-brand" id="mumbuds-size-brand-logo"><img src="'+sizeBrandPhotos['MumBuds']+'" alt="MumBuds logo" loading="eager" decoding="async"></div>';}else{content+='<div class="brand-size-logo aiwibi-size-logo"><img src="'+sizeBrandPhotos[brand]+'" alt="'+brand+' logo" loading="eager" decoding="async"></div>';}}
  const cards=items.map(p=>{
-  return '<article class="product"><h3>'+p.brand+' Diaper</h3><div class="meta">'+sizeLabel(p)+'</div><div class="price">'+money(p.price)+'</div><div class="stock">Available Stock: '+p.stock+'</div><button class="add" data-add="'+p.id+'" '+(p.stock<1?'disabled':'')+'>＋ Add to Order</button></article>';
+  const photo=p.brand==='घ्यू'&&p.image_url?'<img class="ghee-product-photo" src="'+p.image_url+'" alt="घ्यू 500 gm" loading="eager">':'';
+  const title=p.brand==='घ्यू'?'शुद्ध घ्यू':'Diaper';
+  return '<article class="product ghee-product"><div class="ghee-photo-wrap">'+photo+'</div><h3>'+(p.brand==='घ्यू'?title:p.brand+' '+title)+'</h3><div class="meta">'+sizeLabel(p)+'</div><div class="price">'+money(p.price)+'</div><div class="stock">Available Stock: '+p.stock+'</div><button class="add" data-add="'+p.id+'" '+(p.stock<1?'disabled':'')+'>＋ Add to Order</button></article>';
  }).join('')||'<p class="muted">No products available for '+brand+'.</p>';
  root.innerHTML=content+cards;
  root.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
@@ -219,7 +223,7 @@ function renderProducts(){
 }function render(){const logos={'MumBuds':brandPhotoUrl('MumBuds','https://dmmcy0pwk6bqi.cloudfront.net/c38e37c890c9253b7fade1681114c87d97d8944f'),'Aiwibi':brandPhotoUrl('Aiwibi','https://dmmcy0pwk6bqi.cloudfront.net/91d07facc3a03166e10f149aced1266ad97ef225'),'Cocoon Buds':brandPhotoUrl('Cocoon Buds','https://dmmcy0pwk6bqi.cloudfront.net/c2968de9b0306760a654d412664a8c716fcafd9c'),'Huggies':brandPhotoUrl('Huggies','https://diapers-online-store-gxooycuh2-shyam-ffcb.vercel.app/huggies-logo.jpg?v=brandfix20261112'),'Pampers':brandPhotoUrl('Pampers','')};$('brands').innerHTML=brands.map(b=>{const logo=logos[b]?'<img class="brand-logo" src="'+logos[b]+'" alt="'+b+' logo" loading="eager" decoding="async">':'';return '<button class="brand-choice '+(b===brand?'active':'')+'" data-brand="'+b+'">'+logo+('<span>'+b+'</span>')+'</button>'}).join('');$('brands').querySelectorAll('button').forEach(b=>b.onclick=()=>{brand=b.dataset.brand;$('brands').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.brand===brand));renderProducts()});renderProducts()}
 function add(id){const p=products.find(x=>x.id===id);if(!p)return;cart.set(id,Math.min((cart.get(id)||0)+1,p.stock));renderCart()}
 function qty(id,d){const p=products.find(x=>x.id===id),n=Math.min(p.stock,Math.max(0,(cart.get(id)||0)+d));if(n)cart.set(id,n);else cart.delete(id);renderCart()}
-function renderCart(){let total=0;$('cart').innerHTML=[...cart].map(([id,q])=>{const p=products.find(x=>x.id===id),line=p.price*q;total+=line;return `<div class="row"><div><b>${p.brand} · ${sizeLabel(p)}}</b><div class="muted">${money(p.price)} each</div></div><div class="qty"><button data-q="${id}" data-d="-1">−</button><b>${q}</b><button data-q="${id}" data-d="1">＋</button></div></div>`}).join('')||'<p class="muted">No products selected yet.</p>';$('total').textContent=money(total);$('cart').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>qty(b.dataset.q,+b.dataset.d))}
+function renderCart(){let subtotal=0;$('cart').innerHTML=[...cart].map(([id,q])=>{const p=products.find(x=>x.id===id),line=p.price*q;subtotal+=line;return `<div class="row"><div><b>${p.brand} · ${sizeLabel(p)}</b><div class="muted">${money(p.price)} each</div></div><div class="qty"><button data-q="${id}" data-d="-1">−</button><b>${q}</b><button data-q="${id}" data-d="1">＋</button></div></div>`}).join('')||'<p class="muted">No products selected yet.</p>';const hasGhee=[...cart].some(([id])=>products.find(p=>p.id===id)?.brand==='घ्यू');const delivery=hasGhee?150:0;$('delivery-row').hidden=!hasGhee;$('total').textContent=money(subtotal+delivery);$('cart').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>qty(b.dataset.q,+b.dataset.d))}
 let gpsRequestPending=false,gpsPermissionStatus=null;
 function gpsMessage(message){$('gpsmsg').textContent=message;$('gpsmsg').style.display='block'}
 function showGpsPopup(title,message){const modal=$('gps-off-modal');if(!modal)return;$('gps-off-title').textContent=title;$('gps-off-text').textContent=message;modal.classList.add('show')}
