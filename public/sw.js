@@ -1,4 +1,4 @@
-const CACHE='rk-store-v3';
+const CACHE='rk-store-v4';
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
