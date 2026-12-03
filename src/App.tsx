@@ -6,7 +6,7 @@ const brands=['MumBuds','Cocoon Buds','Huggies','Aiwibi','Pampers'];
 const productBrands=[...brands,'घ्युं बट्टा'];
 const sizes=['Born','Small','Medium','Large','XL'];
 const money=(n:number)=>'रु. '+Number(n).toLocaleString('en-IN');
-const isGheeProduct=(p:Product)=>{const brand=String(p.brand||'').normalize('NFC').trim().toLowerCase();const name=String(p.name||'').normalize('NFC').trim().toLowerCase();return brand.includes('घ्यु')||brand.includes('घ्यू')||name.includes('घ्यु')||name.includes('घ्यू')||brand.includes('ghee')||name.includes('ghee')};
+const isGheeProduct=(p:Product)=>{const brand=String(p.brand||'').normalize('NFC').trim().toLowerCase();const name=String(p.name||'').normalize('NFC').trim().toLowerCase();return brand.includes('घ्यु')||brand.includes('घ्यू')||name.includes('घ्यु')||name.includes('घ्यू')||brand.includes('बट्टा')||name.includes('बट्टा')||brand.includes('ghee')||name.includes('ghee')||p.id==='c416393b-a0a4-410c-9ee4-0a46c7370803'};
 export default function App(){
  const [products,setProducts]=useState<Product[]>([]),[brand,setBrand]=useState(brands[0]),[cart,setCart]=useState<Line[]>([]),[storeCategory,setStoreCategory]=useState<'home'|'diaper'|'ghee'>(location.hash==='#ghee'?'ghee':location.hash==='#diaper'?'diaper':'home');
  const [gps,setGps]=useState<{lat:number;lng:number}|null>(null),[gpsText,setGpsText]=useState('डेलिभरीका लागि GPS Location छान्नुहोस्।');
