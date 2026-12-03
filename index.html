@@ -171,6 +171,7 @@ input,textarea,select,button{min-width:0;max-width:100%}
 <section class="card" id="delivery-address-card"><h2>🏠 Delivery Address</h2><p class="sub">Your delivery address will be filled automatically when GPS location permission is allowed. You can edit it if needed.</p><label>Delivery Address *<textarea id="address" form="orderform" required placeholder="Enter your complete delivery address"></textarea></label></section>
 <section class="card hidden" id="diaper-selection"><h2>Select Diapers</h2><p class="sub">Choose a brand and size.</p><div id="brands" class="brands"></div>
 <div id="products" class="products" aria-live="polite"></div></section>
+<section class="card hidden" id="ghee-selection"><button type="button" class="tab" id="ghee-back">← Back to Home</button><h2>शुद्ध घ्यूको अर्डर</h2><div id="ghee-products" class="products" aria-live="polite"></div></section>
 <section class="card"><h2>🛒 Your Order</h2><div id="cart"></div><div class="row" id="delivery-row" hidden><b>Delivery Charge (500 gm Ghee)</b><b id="delivery-total">Rs. 150</b></div><div class="row"><b>Total Amount</b><b id="total">Rs. 0</b></div></section>
 <form id="orderform" class="card"><h2>👤 Customer Details</h2><label>Full Name *<input id="name" required placeholder="Enter your full name"></label><label>Email Address (optional)<input id="email" type="email" placeholder="you@example.com"></label><label>Mobile Number *<input id="phone" required type="tel" placeholder="Enter your mobile number"></label><button class="submit" id="send">SUBMIT ORDER ✓</button><p class="hint">Email is optional. Customer login is not required.</p></form>
 </section>
@@ -181,11 +182,12 @@ input,textarea,select,button{min-width:0;max-width:100%}
 <script type="module">import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://jjdvftbkkxfhsacdiguy.supabase.co','sb_publishable__0fZU8c-KjjHK1ZIFgk03A_GYqP50ie');
 window.openStoreAdmin=()=>{history.pushState({},'','#admin');showAdmin();window.scrollTo({top:0,behavior:'smooth'})};
-const $=id=>document.getElementById(id), brands=['MumBuds','Aiwibi','Cocoon Buds','Huggies','Pampers','घ्यू'];
-const diaperLaunch=$('diaper-launch'),diaperSelection=$('diaper-selection');
-diaperLaunch?.addEventListener('click',()=>{diaperSelection?.classList.remove('hidden');diaperLaunch.setAttribute('aria-expanded','true');diaperSelection?.scrollIntoView({behavior:'smooth',block:'start'});});
+const $=id=>document.getElementById(id), brands=['MumBuds','Aiwibi','Cocoon Buds','Huggies','Pampers'];
+const diaperLaunch=$('diaper-launch'),diaperSelection=$('diaper-selection'),gheeSelection=$('ghee-selection');
+diaperLaunch?.addEventListener('click',()=>{gheeSelection?.classList.add('hidden');diaperSelection?.classList.remove('hidden');diaperLaunch.setAttribute('aria-expanded','true');diaperSelection?.scrollIntoView({behavior:'smooth',block:'start'});});
 const gheeLaunch=$('ghee-launch');
-gheeLaunch?.addEventListener('click',()=>{brand='घ्यू';diaperSelection?.classList.remove('hidden');diaperLaunch?.setAttribute('aria-expanded','true');render();diaperSelection?.scrollIntoView({behavior:'smooth',block:'start'});});
+gheeLaunch?.addEventListener('click',()=>{diaperSelection?.classList.add('hidden');gheeSelection?.classList.remove('hidden');renderGheeProducts();gheeSelection?.scrollIntoView({behavior:'smooth',block:'start'});});
+$('ghee-back')?.addEventListener('click',()=>{gheeSelection?.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});});
 
 let products=[],brand='MumBuds',cart=new Map(),gps=null,session=null,orders=[],tab='orders',busy=false;
 const money=n=>'Rs. '+Number(n||0).toLocaleString('en-IN');
@@ -201,6 +203,8 @@ async function refreshStoreAdvertBanner(){const img=$('storeAdvertImage'),placeh
 
 async function loadProducts(){await refreshBrandPhotoOverrides();const {data,error}=await supabase.from('products').select('*').eq('active',true);if(error)notice('Could not load products: '+error.message);products=(data||[]).sort((a,b)=>brands.indexOf(a.brand)-brands.indexOf(b.brand)||['Born','NB','Small','S','Medium','M','Large','L','XL','XXL'].indexOf(a.size)-['Born','NB','Small','S','Medium','M','Large','L','XL','XXL'].indexOf(b.size));render()}
 function sizeLabel(p){const s=String(p.size).toLowerCase();if(['born','nb','newborn'].includes(s))return 'Size Newborn (NB): Up to 2–5 kg';if(['small','s'].includes(s))return 'Small (S): 4–8 kg';if(['medium','m'].includes(s))return 'Medium (M): 7–12 kg';if(['large','l'].includes(s))return 'Large (L): 9–14 kg';if(s==='xl')return 'XL (Extra Large): 12–17 kg';return 'Size '+p.size}
+function isGheeProduct(p){const brand=String(p.brand||'').normalize('NFC').trim().toLowerCase(),name=String(p.name||'').normalize('NFC').trim().toLowerCase();return p.id==='c416393b-a0a4-410c-9ee4-0a46c7370803'||brand.includes('घ्यु')||brand.includes('घ्यू')||brand.includes('ghee')||brand.includes('बट्टा')||name.includes('घ्यु')||name.includes('घ्यू')||name.includes('ghee')||name.includes('बट्टा')}
+function renderGheeProducts(){const root=$('ghee-products');if(!root)return;const p=products.find(isGheeProduct);if(!p){root.innerHTML='<p class="muted">घ्यूको उत्पादन भेटिएन। कृपया Refresh गर्नुहोस्।</p>';renderCart();return}root.innerHTML='<article class="product ghee-product"><div class="ghee-photo-wrap">'+(p.image_url?'<img class="ghee-product-photo" src="'+p.image_url+'" alt="शुद्ध घ्यू 500 gm को फोटो" loading="eager">':'<span>🧈</span>')+'</div><h3>शुद्ध घ्यू</h3><div class="meta">500 gm</div><div class="price">'+money(p.price)+'</div><div class="stock">उपलब्ध स्टक: '+p.stock+'</div><button class="add" data-ghee-add="'+p.id+'" '+(p.stock<1?'disabled':'')+'>＋ अर्डरमा थप्नुहोस्</button></article>';root.querySelectorAll('[data-ghee-add]').forEach(b=>b.onclick=()=>add(b.dataset.gheeAdd));renderCart()}
 function renderProducts(){
  const root=$('products');
  if(brand==='Huggies'||brand==='Pampers'){
@@ -209,6 +213,7 @@ function renderProducts(){
   renderCart();return;
  }
  const items=products.filter(p=>p.brand===brand);
+
  let content='';
  const sizeBrandPhotos={'MumBuds':brandPhotoUrl('MumBuds','https://dmmcy0pwk6bqi.cloudfront.net/c38e37c890c9253b7fade1681114c87d97d8944f'),'Aiwibi':brandPhotoUrl('Aiwibi','https://dmmcy0pwk6bqi.cloudfront.net/91d07facc3a03166e10f149aced1266ad97ef225'),'Cocoon Buds':brandPhotoUrl('Cocoon Buds','https://dmmcy0pwk6bqi.cloudfront.net/c2968de9b0306760a654d412664a8c716fcafd9c')};
  if(sizeBrandPhotos[brand]){if(brand==='MumBuds'){content+='<div class="brand-size-logo mumbuds-size-brand" id="mumbuds-size-brand-logo"><img src="'+sizeBrandPhotos['MumBuds']+'" alt="MumBuds logo" loading="eager" decoding="async"></div>';}else{content+='<div class="brand-size-logo aiwibi-size-logo"><img src="'+sizeBrandPhotos[brand]+'" alt="'+brand+' logo" loading="eager" decoding="async"></div>';}}
@@ -223,7 +228,7 @@ function renderProducts(){
 }function render(){const logos={'MumBuds':brandPhotoUrl('MumBuds','https://dmmcy0pwk6bqi.cloudfront.net/c38e37c890c9253b7fade1681114c87d97d8944f'),'Aiwibi':brandPhotoUrl('Aiwibi','https://dmmcy0pwk6bqi.cloudfront.net/91d07facc3a03166e10f149aced1266ad97ef225'),'Cocoon Buds':brandPhotoUrl('Cocoon Buds','https://dmmcy0pwk6bqi.cloudfront.net/c2968de9b0306760a654d412664a8c716fcafd9c'),'Huggies':brandPhotoUrl('Huggies','https://diapers-online-store-gxooycuh2-shyam-ffcb.vercel.app/huggies-logo.jpg?v=brandfix20261112'),'Pampers':brandPhotoUrl('Pampers','')};$('brands').innerHTML=brands.map(b=>{const logo=logos[b]?'<img class="brand-logo" src="'+logos[b]+'" alt="'+b+' logo" loading="eager" decoding="async">':'';return '<button class="brand-choice '+(b===brand?'active':'')+'" data-brand="'+b+'">'+logo+('<span>'+b+'</span>')+'</button>'}).join('');$('brands').querySelectorAll('button').forEach(b=>b.onclick=()=>{brand=b.dataset.brand;$('brands').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.brand===brand));renderProducts()});renderProducts()}
 function add(id){const p=products.find(x=>x.id===id);if(!p)return;cart.set(id,Math.min((cart.get(id)||0)+1,p.stock));renderCart()}
 function qty(id,d){const p=products.find(x=>x.id===id),n=Math.min(p.stock,Math.max(0,(cart.get(id)||0)+d));if(n)cart.set(id,n);else cart.delete(id);renderCart()}
-function renderCart(){let subtotal=0;$('cart').innerHTML=[...cart].map(([id,q])=>{const p=products.find(x=>x.id===id),line=p.price*q;subtotal+=line;return `<div class="row"><div><b>${p.brand} · ${sizeLabel(p)}</b><div class="muted">${money(p.price)} each</div></div><div class="qty"><button data-q="${id}" data-d="-1">−</button><b>${q}</b><button data-q="${id}" data-d="1">＋</button></div></div>`}).join('')||'<p class="muted">No products selected yet.</p>';const hasGhee=[...cart].some(([id])=>products.find(p=>p.id===id)?.brand==='घ्यू');const delivery=hasGhee?150:0;$('delivery-row').hidden=!hasGhee;$('total').textContent=money(subtotal+delivery);$('cart').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>qty(b.dataset.q,+b.dataset.d))}
+function renderCart(){let subtotal=0;$('cart').innerHTML=[...cart].map(([id,q])=>{const p=products.find(x=>x.id===id),line=p.price*q;subtotal+=line;return `<div class="row"><div><b>${p.brand} · ${sizeLabel(p)}</b><div class="muted">${money(p.price)} each</div></div><div class="qty"><button data-q="${id}" data-d="-1">−</button><b>${q}</b><button data-q="${id}" data-d="1">＋</button></div></div>`}).join('')||'<p class="muted">No products selected yet.</p>';const hasGhee=[...cart].some(([id])=>{const p=products.find(p=>p.id===id);return p&&isGheeProduct(p)});const delivery=hasGhee?150:0;$('delivery-row').hidden=!hasGhee;$('total').textContent=money(subtotal+delivery);$('cart').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>qty(b.dataset.q,+b.dataset.d))}
 let gpsRequestPending=false,gpsPermissionStatus=null;
 function gpsMessage(message){$('gpsmsg').textContent=message;$('gpsmsg').style.display='block'}
 function showGpsPopup(title,message){const modal=$('gps-off-modal');if(!modal)return;$('gps-off-title').textContent=title;$('gps-off-text').textContent=message;modal.classList.add('show')}
